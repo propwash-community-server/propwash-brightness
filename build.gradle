@@ -1,0 +1,104 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.17.12'
+    id 'java'
+}
+
+version = "${project.mod_version}+${project.minecraft_version}"
+base.archivesName = 'fpvbrightness'
+
+// Propwash isn't in a Maven repository: downloaded once. -PpropwashJar=<path> builds and tests against another one.
+def propwashJar = project.hasProperty('propwashJar') ? file(project.propwashJar)
+        : layout.buildDirectory.file("deps/" + project.propwash_url.tokenize('/').last()).get().asFile
+tasks.register('propwashJar') {
+    outputs.file(propwashJar)
+    doLast {
+        if (!propwashJar.exists()) {
+            propwashJar.parentFile.mkdirs()
+            new URI(project.propwash_url).toURL().withInputStream { input -> propwashJar.withOutputStream { it << input } }
+        }
+    }
+}
+tasks.named('compileJava') { dependsOn 'propwashJar' }
+
+loom {
+    splitEnvironmentSourceSets()
+    mods {
+        fpvbrightness {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+// Dev only, never in the jar: a muted client that flies a drone in FPV at night (./gradlew runBrightnessSelftest).
+sourceSets {
+    selftest {
+        compileClasspath += sourceSets.client.compileClasspath + sourceSets.client.output + sourceSets.main.output
+        runtimeClasspath += sourceSets.client.runtimeClasspath + sourceSets.client.output + sourceSets.main.output
+    }
+}
+
+// Joins a server on this PC and reports what happens (./gradlew runJoinClient, runJoinServer). -Pbare: without the add-on.
+sourceSets {
+    jointest {
+        compileClasspath += sourceSets.client.compileClasspath + sourceSets.client.output + sourceSets.main.output
+        runtimeClasspath += project.hasProperty('bare')
+                ? sourceSets.client.runtimeClasspath - sourceSets.client.output - sourceSets.main.output
+                : sourceSets.client.runtimeClasspath + sourceSets.client.output + sourceSets.main.output
+    }
+}
+
+loom {
+    mods {
+        fpvbrightness_jointest {
+            sourceSet sourceSets.jointest
+        }
+        fpvbrightness_selftest {
+            sourceSet sourceSets.selftest
+        }
+    }
+    runs {
+        brightnessSelftest {
+            client()
+            source(sourceSets.selftest)
+            setConfigName('Brightness Selftest')
+            runDir('run/selftest')
+            vmArg '-Xmx2G'
+        }
+        joinClient {
+            client()
+            source(sourceSets.jointest)
+            setConfigName('Join test client')
+            runDir('run/joinclient')
+            programArgs '--quickPlayMultiplayer', "127.0.0.1:${project.findProperty('port') ?: 25599}".toString()
+            vmArg '-Xmx2G'
+        }
+        joinServer {
+            server()
+            source(sourceSets.jointest)
+            setConfigName('Join test server')
+            runDir(project.hasProperty('bare') ? 'run/server-bare' : 'run/server')
+            vmArg '-Xmx2G'
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    compileOnly files(propwashJar)
+    runtimeOnly files(propwashJar)
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.encoding = 'UTF-8'
+    it.options.release = 25
+}
+
+processResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}

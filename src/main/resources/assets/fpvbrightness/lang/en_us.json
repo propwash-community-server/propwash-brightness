@@ -1,0 +1,15 @@
+{
+  "gamerule.fpvbrightness.allow_brightness": "Allow drone brightness",
+  "gamerule.fpvbrightness.allow_brightness.description": "Players with the Propwash: Brightness add-on may brighten dark places in their drone's camera view. Off: the add-on does nothing here.",
+  "fpvbrightness.key.toggle": "Drone brightness on/off",
+  "fpvbrightness.switch.toggle": "Brightness",
+  "fpvbrightness.switch.toggle.description": "Brightens dark places in the drone's camera view.",
+  "fpvbrightness.on": "Brightness: %s%%",
+  "fpvbrightness.off": "Brightness: off",
+  "fpvbrightness.blocked": "Brightness is turned off on this server",
+  "fpvbrightness.tab.title": "Brightness",
+  "fpvbrightness.tab.hint": "Brightens dark places while you look through a drone's camera. Toggle in flight with %s, or put it on a transmitter switch.",
+  "fpvbrightness.tab.enabled": "Brighten the drone view",
+  "fpvbrightness.tab.strength": "Strength: %s%%",
+  "key.category.fpvbrightness.brightness": "Propwash: Brightness"
+}

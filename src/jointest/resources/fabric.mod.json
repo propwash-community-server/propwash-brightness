@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "fpvbrightness_jointest",
+  "version": "1",
+  "name": "Brightness join test",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["community.propwash.brightness.JoinProbe"]
+  }
+}
