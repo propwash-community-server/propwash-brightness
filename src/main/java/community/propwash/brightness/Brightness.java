@@ -6,7 +6,7 @@ import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
 
 public final class Brightness implements ModInitializer {
-    public static final String MOD_ID = "fpvbrightness";
+    public static final String MOD_ID = "propwash-brightness";
 
     /** Propwash makes this a gamerule and tells every client its value; a server without this mod counts as allowing it. */
     public static WorldRule<Boolean> allowed;

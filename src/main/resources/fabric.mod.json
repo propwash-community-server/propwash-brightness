@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "id": "fpvbrightness",
+  "id": "propwash-brightness",
   "version": "${version}",
   "name": "Propwash: Brightness",
   "description": "Add-on for Propwash FPV: brightens dark places in the drone's camera view. Toggle it with a key or a transmitter switch, set the strength in the configurator. Only players who want it need it; on a server it adds a world rule that turns it off.",
@@ -12,7 +12,7 @@
   },
   "mixins": [
     {
-      "config": "fpvbrightness.client.mixins.json",
+      "config": "propwash-brightness.client.mixins.json",
       "environment": "client"
     }
   ],

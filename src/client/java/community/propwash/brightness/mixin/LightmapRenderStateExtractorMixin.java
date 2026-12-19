@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = LightmapRenderStateExtractor.class, priority = 2000)
 public abstract class LightmapRenderStateExtractorMixin {
     @Inject(method = "extract", at = @At("TAIL"))
-    private void fpvbrightness$brighten(LightmapRenderState renderState, float partialTicks, CallbackInfo ci) {
+    private void propwash_brightness$brighten(LightmapRenderState renderState, float partialTicks, CallbackInfo ci) {
         if (renderState.needsUpdate) {
             BrightnessClient.brighten(renderState);
         }

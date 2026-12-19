@@ -10,7 +10,7 @@ import net.minecraft.client.gui.screens.DisconnectedScreen;
 
 /** Dev only: says whether the client got onto the server and what it knows of the rule, then closes after 5 s in the world. */
 public final class JoinProbe implements ClientModInitializer {
-    private final boolean addon = FabricLoader.getInstance().isModLoaded("fpvbrightness");
+    private final boolean addon = FabricLoader.getInstance().isModLoaded("propwash-brightness");
     private String last = "";
     private int inWorld;
 

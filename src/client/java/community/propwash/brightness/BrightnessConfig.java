@@ -15,7 +15,7 @@ public final class BrightnessConfig {
     public static final int DEFAULT_STRENGTH = 50;
 
     private static final Logger LOG = LoggerFactory.getLogger(Brightness.MOD_ID);
-    private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("fpvbrightness.properties");
+    private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("propwash-brightness.properties");
 
     public static boolean enabled;
     public static int strength = DEFAULT_STRENGTH;

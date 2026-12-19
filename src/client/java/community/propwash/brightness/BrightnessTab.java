@@ -22,11 +22,11 @@ public final class BrightnessTab extends ConfigTab {
 
     @Override
     public Component title() {
-        return Component.translatable("fpvbrightness.tab.title");
+        return Component.translatable("propwash-brightness.tab.title");
     }
 
     private static Component hint() {
-        return Component.translatable("fpvbrightness.tab.hint", BrightnessClient.KEY.getTranslatedKeyMessage());
+        return Component.translatable("propwash-brightness.tab.hint", BrightnessClient.KEY.getTranslatedKeyMessage());
     }
 
     private int hintHeight() {
@@ -44,7 +44,7 @@ public final class BrightnessTab extends ConfigTab {
         }));
         top += Metrics.ROW_HEIGHT;
         host.addWidget(new StepSlider(x, top, w, Metrics.CONTROL_HEIGHT, BrightnessConfig.MIN_STRENGTH, 100, 5, BrightnessConfig.strength,
-                v -> Component.translatable("fpvbrightness.tab.strength", (int) Math.round(v)), v -> {
+                v -> Component.translatable("propwash-brightness.tab.strength", (int) Math.round(v)), v -> {
             BrightnessConfig.strength = (int) Math.round(v);
             BrightnessConfig.save();
         }));
@@ -52,7 +52,7 @@ public final class BrightnessTab extends ConfigTab {
     }
 
     private static Component enabledText() {
-        return CommonComponents.optionStatus(Component.translatable("fpvbrightness.tab.enabled"), BrightnessConfig.enabled);
+        return CommonComponents.optionStatus(Component.translatable("propwash-brightness.tab.enabled"), BrightnessConfig.enabled);
     }
 
     @Override
@@ -62,7 +62,7 @@ public final class BrightnessTab extends ConfigTab {
         ThemeText.wrapped(g, host.font(), hint(), x, top, width, Palette.TEXT_MUTED);
         if (!BrightnessClient.allowed()) {
             top += hintHeight() + Metrics.GAP + 2 * Metrics.ROW_HEIGHT;
-            ThemeText.text(g, host.font(), Component.translatable("fpvbrightness.blocked"), x, top, Palette.WARNING);
+            ThemeText.text(g, host.font(), Component.translatable("propwash-brightness.blocked"), x, top, Palette.WARNING);
         }
     }
 

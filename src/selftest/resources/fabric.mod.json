@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "id": "fpvbrightness_selftest",
+  "id": "propwash-brightness-selftest",
   "version": "1",
   "name": "Brightness selftest",
   "environment": "client",
@@ -8,6 +8,6 @@
     "client": ["community.propwash.brightness.BrightnessSelftest"]
   },
   "depends": {
-    "fpvbrightness": "*"
+    "propwash-brightness": "*"
   }
 }

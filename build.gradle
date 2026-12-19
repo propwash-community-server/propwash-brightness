@@ -4,7 +4,7 @@ plugins {
 }
 
 version = "${project.mod_version}+${project.minecraft_version}"
-base.archivesName = 'fpvbrightness'
+base.archivesName = 'propwash-brightness'
 
 // Propwash isn't in a Maven repository: downloaded once. -PpropwashJar=<path> builds and tests against another one.
 def propwashJar = project.hasProperty('propwashJar') ? file(project.propwashJar)
@@ -23,7 +23,7 @@ tasks.named('compileJava') { dependsOn 'propwashJar' }
 loom {
     splitEnvironmentSourceSets()
     mods {
-        fpvbrightness {
+        'propwash-brightness' {
             sourceSet sourceSets.main
             sourceSet sourceSets.client
         }
@@ -50,10 +50,10 @@ sourceSets {
 
 loom {
     mods {
-        fpvbrightness_jointest {
+        'propwash-brightness-jointest' {
             sourceSet sourceSets.jointest
         }
-        fpvbrightness_selftest {
+        'propwash-brightness-selftest' {
             sourceSet sourceSets.selftest
         }
     }

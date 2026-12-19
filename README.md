@@ -2,6 +2,10 @@
 
 An add-on for [Propwash FPV](https://github.com/LardTom/propwash-fpv) that brightens dark places in the drone's camera view. Nothing changes on foot.
 
+| Off | On, strength 100% |
+|---|---|
+| ![Dark ruins seen from a drone, barely visible](docs/before.webp) | ![The same view with the add-on on: walls and plants clearly visible](docs/after.webp) |
+
 Needs Minecraft 26.3, Fabric with Fabric API, Java 25 and Propwash 0.6.x (tested with 0.6.0).
 
 ## For players
@@ -12,6 +16,8 @@ Put the jar in your `mods` folder. It works on any server, whether or not the se
 - The **Brightness** tab in Propwash's configurator sets the strength.
 - "Brightness" can be put on a transmitter switch.
 
+![The Brightness tab: an on/off button and a strength slider](docs/settings.webp)
+
 Shader packs that do their own lighting may not show the effect.
 
 ## For servers
@@ -19,7 +25,7 @@ Shader packs that do their own lighting may not show the effect.
 Optional: players without the add-on can still join. On the server it adds a game rule, on by default:
 
 ```
-/gamerule fpvbrightness:allow_brightness false
+/gamerule propwash-brightness:allow_brightness false
 ```
 
 This turns the add-on off for everyone there. It only reaches this add-on: it doesn't stop other brightness or gamma mods.

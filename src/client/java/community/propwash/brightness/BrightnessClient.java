@@ -18,7 +18,7 @@ import net.minecraft.util.Mth;
 
 public final class BrightnessClient implements ClientModInitializer {
     private static final Identifier SWITCH = Brightness.id("toggle");
-    public static final KeyMapping KEY = new KeyMapping("fpvbrightness.key.toggle", InputConstants.KEY_EQUALS,
+    public static final KeyMapping KEY = new KeyMapping("propwash-brightness.key.toggle", InputConstants.KEY_EQUALS,
             KeyMapping.Category.register(Brightness.id("brightness")));
 
     private static boolean switchWasOn;
@@ -28,7 +28,7 @@ public final class BrightnessClient implements ClientModInitializer {
         BrightnessConfig.load();
         KeyMappingHelper.registerKeyMapping(KEY);
         // For a transmitter switch only. The key is ours: Propwash forgets a key's toggle on every server change.
-        PropwashApi.switches().register(SwitchSpec.builder(SWITCH).descriptionKey("fpvbrightness.switch.toggle.description").build());
+        PropwashApi.switches().register(SwitchSpec.builder(SWITCH).descriptionKey("propwash-brightness.switch.toggle.description").build());
         PropwashClientApi.registerConfigTab(BrightnessTab::new);
         ClientTickEvents.END_CLIENT_TICK.register(BrightnessClient::tick);
     }
@@ -63,15 +63,15 @@ public final class BrightnessClient implements ClientModInitializer {
 
     private static void set(Minecraft mc, boolean on) {
         if (!allowed()) {
-            mc.gui.hud.setOverlayMessage(Component.translatable("fpvbrightness.blocked"), false);
+            mc.gui.hud.setOverlayMessage(Component.translatable("propwash-brightness.blocked"), false);
             return;
         }
         if (on != BrightnessConfig.enabled) {
             BrightnessConfig.enabled = on;
             BrightnessConfig.save();
         }
-        mc.gui.hud.setOverlayMessage(on ? Component.translatable("fpvbrightness.on", BrightnessConfig.strength)
-                : Component.translatable("fpvbrightness.off"), false);
+        mc.gui.hud.setOverlayMessage(on ? Component.translatable("propwash-brightness.on", BrightnessConfig.strength)
+                : Component.translatable("propwash-brightness.off"), false);
     }
 
     /** After Propwash set the light for the drone's view (the pilot's own effects don't count there). */

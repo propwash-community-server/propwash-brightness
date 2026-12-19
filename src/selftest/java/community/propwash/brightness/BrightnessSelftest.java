@@ -124,13 +124,13 @@ public final class BrightnessSelftest implements ClientModInitializer {
         picture(s + "/fpv/add-on 50%");
         step("add-on 100%", mc -> ours(true, 100), 0, null);
         picture(s + "/fpv/add-on 100%");
-        step("rule off", mc -> commands("gamerule fpvbrightness:allow_brightness false"), 20, null);
+        step("rule off", mc -> commands("gamerule propwash-brightness:allow_brightness false"), 20, null);
         picture(s + "/fpv/add-on 100%, rule off");
         if (s.equals("room")) {
             return;
         }
         step("rule on, stop flying", mc -> {
-            commands("gamerule fpvbrightness:allow_brightness true");
+            commands("gamerule propwash-brightness:allow_brightness true");
             ours(false, 50);
             PilotSession.INSTANCE.requestStop();
         }, 40, mc -> !PilotSession.INSTANCE.isFpv());
@@ -140,7 +140,7 @@ public final class BrightnessSelftest implements ClientModInitializer {
         step("key while rule is off", mc -> press(), 3, null);
         step("", mc -> {
             check(BrightnessConfig.enabled, "with the rule off the key changes nothing");
-            commands("gamerule fpvbrightness:allow_brightness true");
+            commands("gamerule propwash-brightness:allow_brightness true");
         }, 20, null);
         step("key", mc -> press(), 3, null);
         step("", mc -> {
@@ -149,8 +149,8 @@ public final class BrightnessSelftest implements ClientModInitializer {
         }, 3, null);
         step("", mc -> {
             check(BrightnessConfig.enabled, "key turns it on again");
-            check(Files.readString(mc.gameDirectory.toPath().resolve("config/fpvbrightness.properties")).contains("enabled=true"),
-                    "setting saved in config/fpvbrightness.properties");
+            check(Files.readString(mc.gameDirectory.toPath().resolve("config/propwash-brightness.properties")).contains("enabled=true"),
+                    "setting saved in config/propwash-brightness.properties");
             PilotSession.INSTANCE.requestStop();
         }, 40, mc -> !PilotSession.INSTANCE.isFpv());
         step("key on foot", mc -> press(), 3, null);
@@ -161,7 +161,7 @@ public final class BrightnessSelftest implements ClientModInitializer {
                     "settings tab opens without errors");
             // This screen pauses singleplayer, so the rule only reaches the client with it closed.
             mc.gui.setScreen(null);
-            commands("gamerule fpvbrightness:allow_brightness false");
+            commands("gamerule propwash-brightness:allow_brightness false");
         }, 20, null);
         step("settings tab, rule off", mc -> ConfiguratorScreen.open(null, BrightnessTab.ID), 20, null);
         picture("tab, rule off");

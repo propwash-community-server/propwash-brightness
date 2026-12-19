@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "id": "fpvbrightness_jointest",
+  "id": "propwash-brightness-jointest",
   "version": "1",
   "name": "Brightness join test",
   "environment": "client",
